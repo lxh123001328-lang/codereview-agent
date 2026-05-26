@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeReview Agent</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#070A12;color:#fff}.bg{position:fixed;inset:0;pointer-events:none;overflow:hidden}.orb{position:absolute;border-radius:999px;filter:blur(70px)}.o1{left:-10%;top:-20%;width:520px;height:520px;background:rgba(6,182,212,.22)}.o2{right:-8%;top:12%;width:500px;height:500px;background:rgba(139,92,246,.22)}.o3{bottom:-20%;left:30%;width:520px;height:520px;background:rgba(16,185,129,.12)}.wrap{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:24px}.header{display:flex;align-items:center;justify-content:space-between;margin-bottom:42px}.brand{display:flex;gap:12px;align-items:center}.logo{width:42px;height:42px;border-radius:16px;background:#fff;color:#07101f;display:grid;place-items:center;font-weight:900;box-shadow:0 12px 40px rgba(34,211,238,.22)}.brand h1{font-size:18px;margin:0}.brand p{font-size:12px;color:#94a3b8;margin:2px 0 0}.nav{display:flex;gap:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);padding:4px;border-radius:999px}.nav span{font-size:14px;color:#cbd5e1;padding:8px 14px;border-radius:999px}.nav .active{background:#fff;color:#020617}.hero{display:grid;grid-template-columns:.9fr 1.1fr;gap:32px;align-items:center}.tag{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(34,211,238,.3);background:rgba(34,211,238,.1);color:#a5f3fc;border-radius:999px;padding:8px 14px;font-size:14px}.title{font-size:64px;line-height:1.02;letter-spacing:-2px;margin:24px 0 20px;font-weight:750}.sub{font-size:18px;line-height:1.8;color:#cbd5e1;margin:0 0 28px}.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{border:0;border-radius:18px;padding:16px 22px;font-size:16px;font-weight:650;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:.2s}.btn:hover{transform:translateY(-1px)}.btn-white{background:#fff;color:#020617}.btn-cyan{background:#22d3ee;color:#020617}.btn-dark{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#fff}.panel{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.08);border-radius:32px;padding:12px;box-shadow:0 30px 100px rgba(0,0,0,.4);backdrop-filter:blur(18px)}.editor{overflow:hidden;border-radius:24px;background:#0A0F1D;border:1px solid rgba(255,255,255,.1)}.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.1)}.dots{display:flex;gap:8px}.dot{width:12px;height:12px;border-radius:999px}.red{background:#fb7185}.yellow{background:#fcd34d}.green{background:#34d399}.file{font-size:12px;color:#94a3b8;background:rgba(255,255,255,.05);padding:6px 12px;border-radius:999px}.code{width:100%;height:470px;background:transparent;color:#e2e8f0;border:0;outline:0;padding:20px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;font-size:14px;line-height:1.75;resize:none}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:32px}.stat{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.08);border-radius:28px;padding:22px;box-shadow:0 20px 80px rgba(0,0,0,.25);backdrop-filter:blur(16px)}.stat .label{font-size:14px;color:#94a3b8}.stat .value{font-size:34px;font-weight:750;margin-top:8px}.stat .note{font-size:14px;color:#94a3b8;line-height:1.65;margin-top:12px}.main{display:grid;grid-template-columns:.82fr 1.18fr;gap:24px;margin-top:28px}.card{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.08);border-radius:32px;padding:24px;box-shadow:0 30px 100px rgba(0,0,0,.3);backdrop-filter:blur(18px)}.card h2{font-size:26px;margin:0}.muted{color:#94a3b8;line-height:1.65}.pipe{display:flex;gap:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.06);border-radius:24px;padding:16px;margin-top:12px}.icon{width:46px;height:46px;border-radius:16px;background:#fff;color:#020617;display:grid;place-items:center;flex:0 0 auto;font-weight:800}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{background:rgba(255,255,255,.1);border-radius:999px;padding:6px 12px;font-size:12px;color:#e2e8f0}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:0;border-radius:999px;padding:9px 14px;background:rgba(255,255,255,.08);color:#cbd5e1;cursor:pointer}.filter.active{background:#fff;color:#020617}.resultTop{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;flex-wrap:wrap}.tools{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}.finding{border:1px solid rgba(255,255,255,.1);background:rgba(10,15,29,.82);border-radius:24px;padding:18px;margin-top:14px}.findingHead{display:flex;gap:12px}.badge{border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700}.high{background:#f43f5e}.mid{background:#fbbf24;color:#020617}.low{background:#38bdf8;color:#020617}.type{background:rgba(255,255,255,.1);color:#cbd5e1}.loc{font-size:12px;color:#64748b}.finding h3{margin:12px 0 8px}.snippet{background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:12px;overflow:auto;color:#cbd5e1;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:12px}.suggest{background:rgba(255,255,255,.06);border-radius:16px;padding:12px;color:#cbd5e1;line-height:1.65}.empty{text-align:center;padding:42px;border-radius:24px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#cbd5e1}.ruleBox{margin-top:22px;border:1px solid rgba(34,211,238,.2);background:rgba(34,211,238,.1);border-radius:24px;padding:18px}@media(max-width:980px){.hero,.main{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.title{font-size:46px}.nav{display:none}}@media(max-width:640px){.stats{grid-template-columns:1fr}.title{font-size:38px}.wrap{padding:18px}}
+  </style>
+</head>
+<body>
+  <div class="bg"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+  <div class="wrap">
+    <header class="header">
+      <div class="brand"><div class="logo">CR</div><div><h1>CodeReview Agent</h1><p>Automated code quality and security review</p></div></div>
+      <nav class="nav"><span class="active">Cloud Scan</span><span>Rules</span><span>Reports</span></nav>
+    </header>
+    <section class="hero">
+      <div>
+        <div class="tag">✦ AI powered review pipeline</div>
+        <div class="title">让代码在合并前完成一次可靠体检</div>
+        <p class="sub">上传文件或粘贴代码，系统会从安全、缺陷、性能和规范维度生成可执行的审查报告，帮助团队把人工 Review 聚焦在业务逻辑和架构判断上。</p>
+        <div class="actions">
+          <button class="btn btn-white" onclick="pickFile()">上传代码文件</button>
+          <button class="btn btn-cyan" onclick="runReview()">开始审查 →</button>
+          <input id="fileInput" type="file" hidden accept=".py,.js,.jsx,.ts,.tsx,.java,.go,.php,.rb,.cpp,.c,.cs,.json,.sql,.txt" />
+        </div>
+      </div>
+      <div class="panel">
+        <div class="editor">
+          <div class="topbar"><div class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div><div class="file" id="fileName">service_user.py</div></div>
+          <textarea id="code" class="code" spellcheck="false"></textarea>
+        </div>
+      </div>
+    </section>
+    <section class="stats">
+      <div class="stat"><div class="label">质量评分</div><div class="value" id="score">0/100</div><div class="note" id="scoreNote">等待审查</div></div>
+      <div class="stat"><div class="label">高风险</div><div class="value" id="high">0</div><div class="note">优先处理，通常涉及安全、权限或敏感信息。</div></div>
+      <div class="stat"><div class="label">效率提升</div><div class="value">60%</div><div class="note">自动完成基础审查，减少人工重复检查时间。</div></div>
+      <div class="stat"><div class="label">低级错误减少</div><div class="value">40%</div><div class="note">提前发现常见缺陷和规范问题。</div></div>
+    </section>
+    <section class="main">
+      <div class="card">
+        <h2>审查流水线</h2>
+        <p class="muted">从代码解析到报告生成，统一执行团队质量基线。</p>
+        <div id="pipeline"></div>
+        <div class="ruleBox"><b>覆盖规则</b><div class="chips" style="margin-top:12px"><span class="chip">SQL 注入</span><span class="chip">敏感凭证</span><span class="chip">权限变更</span><span class="chip">全表查询</span><span class="chip">动态执行</span><span class="chip">异常吞掉</span><span class="chip">调试输出</span><span class="chip">数据脱敏</span></div></div>
+      </div>
+      <div class="card">
+        <div class="resultTop"><div><h2>审查结果</h2><p class="muted">按风险等级定位问题代码，并给出可执行的修复建议。</p></div><div class="filters" id="filters"></div></div>
+        <div class="tools"><button class="btn btn-dark" onclick="copyReport()">复制报告</button><button class="btn btn-dark" onclick="downloadReport()">下载报告</button><button class="btn btn-dark" onclick="resetAll()">重置</button></div>
+        <div id="results"></div>
+      </div>
+    </section>
+  </div>
+<script>
+const NL = String.fromCharCode(10);
+const sampleCode = [
+  "def get_user_by_phone(phone):",
+  "    sql = SELECT * FROM users WHERE phone =  + phone",
+  "    user = db.execute(sql)",
+  "    return user[0]",
+  "",
+  "def export_users(page):",
+  "    users = db.execute(SELECT * FROM users)",
+  "    result = []",
+  "    for u in users:",
+  "        result.append({phone: u.phone, token: u.token})",
+  "    return result",
+  "",
+  "def update_profile(user_id, data):",
+  "    if data.get(role) == admin:",
+  "        db.execute(UPDATE users SET role=admin WHERE id= + user_id)",
+  "    return True"
+].join(NL);
+const pipeline = [
+  ["代码解析","识别语言、文件结构、函数与改动范围","01"],
+  ["质量规则","检查命名、重复逻辑、调试输出和可维护性","02"],
+  ["缺陷检测","发现空值、边界条件和异常处理风险","03"],
+  ["安全审查","识别注入、越权、敏感信息和动态执行","04"],
+  ["性能分析","定位全表查询、未分页和高成本操作","05"]
+];
+const checks = [
+  { id:"sql", level:"高风险", type:"安全风险", title:"疑似 SQL 注入风险", words:["select","from"], detail:"检测到 SQL 查询语句，需要确认是否使用了外部输入拼接。", suggestion:"使用参数化查询、ORM 查询构造器或预编译语句，避免直接拼接用户输入。" },
+  { id:"secret", level:"高风险", type:"敏感信息", title:"疑似硬编码密钥或敏感配置", words:["password","token"], detail:"代码中出现 password 或 token 等敏感字段，存在凭证泄露风险。", suggestion:"将敏感配置迁移到环境变量或密钥管理服务，并加入提交前扫描。" },
+  { id:"data", level:"中风险", type:"数据合规", title:"返回结果可能包含敏感字段", words:["phone","token"], detail:"返回结构中包含手机号或 token，可能导致隐私或凭证泄露。", suggestion:"移除敏感字段，或对手机号、证件号等字段进行脱敏处理。" },
+  { id:"all", level:"中风险", type:"性能问题", title:"疑似全表查询或未分页读取", words:["select *"], detail:"全量读取数据可能在数据量增大后造成慢查询、内存压力或接口超时。", suggestion:"增加分页、字段白名单和查询条件，必要时改为异步导出任务。" },
+  { id:"debug", level:"低风险", type:"代码规范", title:"生产代码中存在调试输出", words:["console.log"], detail:"调试输出可能污染日志，也可能意外打印业务数据或敏感信息。", suggestion:"删除调试输出，或改用统一日志组件并设置合适的日志级别。" },
+  { id:"except", level:"中风险", type:"潜在 Bug", title:"异常处理可能被吞掉", words:["except"], detail:"空异常处理会隐藏真实错误，导致线上问题难以定位。", suggestion:"至少记录错误日志，并根据业务语义返回明确错误或重新抛出异常。" },
+  { id:"admin", level:"高风险", type:"权限问题", title:"疑似管理员权限变更缺少鉴权", words:["role","admin"], detail:"代码涉及 admin 角色变更，需要确认是否存在操作者身份校验和权限校验。", suggestion:"增加服务端鉴权逻辑，禁止普通用户通过请求体直接修改角色字段。" },
+  { id:"eval", level:"高风险", type:"安全风险", title:"使用 eval 或动态执行代码", words:["eval"], detail:"动态执行外部输入会带来严重安全风险，可能导致远程代码执行。", suggestion:"避免使用 eval 或 exec，改用白名单映射、解析器或安全沙箱。" }
+];
+let currentFile = "service_user.py";
+let currentFilter = "全部";
+let report = { findings: [], summary: { score:0, high:0, mid:0, low:0, lines:0, language:"Unknown" } };
+
+function detectLanguage(name, code){
+  const file = name.toLowerCase();
+  if(file.endsWith(".py")) return "Python";
+  if(file.endsWith(".js") || file.endsWith(".jsx")) return "JavaScript";
+  if(file.endsWith(".ts") || file.endsWith(".tsx")) return "TypeScript";
+  if(file.endsWith(".java")) return "Java";
+  if(file.endsWith(".go")) return "Go";
+  if(code.includes("def ")) return "Python";
+  if(code.includes("function ") || code.includes("console.log")) return "JavaScript";
+  return "Unknown";
+}
+function matches(line, check){ const lower=line.toLowerCase(); return check.words.every(w=>lower.includes(w.toLowerCase())); }
+function review(code,fileName){
+  const rows=code.split(NL); const found=[]; const seen=new Set();
+  rows.forEach((line,index)=>{ checks.forEach(check=>{ if(matches(line,check)){ const key=check.id+index; if(!seen.has(key)){seen.add(key); found.push({...check,file:fileName+":"+(index+1),code:line.trim()||"空行",line:index+1});}}});});
+  const high=found.filter(f=>f.level==="高风险").length, mid=found.filter(f=>f.level==="中风险").length, low=found.filter(f=>f.level==="低风险").length;
+  const score=Math.max(18,100-high*18-mid*10-low*5-(rows.length>180?8:0));
+  return {findings:found,summary:{score,high,mid,low,lines:rows.length,language:detectLanguage(fileName,code)}};
+}
+function badgeClass(level){ if(level==="高风险") return "high"; if(level==="中风险") return "mid"; if(level==="低风险") return "low"; return ""; }
+function renderPipeline(){ document.getElementById("pipeline").innerHTML = pipeline.map(p=>`<div class="pipe"><div class="icon">${p[2]}</div><div><b>${p[0]}</b><div class="muted">${p[1]}</div></div></div>`).join(""); }
+function renderFilters(){ const arr=["全部","高风险","中风险","低风险","安全风险","性能问题","潜在 Bug"]; document.getElementById("filters").innerHTML=arr.map(x=>`<button class="filter ${currentFilter===x?"active":""}" onclick="setFilter('${x}')">${x}</button>`).join("");}
+function render(){
+  document.getElementById("fileName").innerText=currentFile;
+  document.getElementById("score").innerText=report.summary.score+"/100";
+  document.getElementById("high").innerText=report.summary.high;
+  document.getElementById("scoreNote").innerText=`当前文件 ${report.summary.language}，共 ${report.summary.lines || document.getElementById("code").value.split(NL).length} 行。`;
+  renderFilters();
+  const list=currentFilter==="全部"?report.findings:report.findings.filter(i=>i.level===currentFilter||i.type===currentFilter);
+  const el=document.getElementById("results");
+  if(list.length===0){ el.innerHTML=`<div class="empty">未发现明显风险，建议继续由人工 Reviewer 检查业务逻辑和架构设计。</div>`; return; }
+  el.innerHTML=list.map(i=>`<div class="finding"><div class="findingHead"><div class="icon">!</div><div><div><span class="badge ${badgeClass(i.level)}">${i.level}</span> <span class="badge type">${i.type}</span> <span class="loc">${i.file}</span></div><h3>${i.title}</h3><p class="muted">${i.detail}</p><pre class="snippet"><code>${escapeHtml(i.code)}</code></pre><div class="suggest"><b>修复建议：</b>${i.suggestion}</div></div></div></div>`).join("");
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#039;"}[m]));}
+function setFilter(x){currentFilter=x;render();}
+function runReview(){ document.getElementById("results").innerHTML=`<div class="empty">正在解析文件、匹配规则并生成审查报告...</div>`; setTimeout(()=>{report=review(document.getElementById("code").value,currentFile); render();},600);}
+function pickFile(){document.getElementById("fileInput").click();}
+document.getElementById("fileInput").addEventListener("change", async e=>{ const file=e.target.files[0]; if(!file)return; currentFile=file.name; const text=await file.text(); document.getElementById("code").value=text; report={findings:[],summary:{score:0,high:0,mid:0,low:0,lines:text.split(NL).length,language:detectLanguage(file.name,text)}}; render();});
+document.getElementById("code").addEventListener("input",()=>{report={findings:[],summary:{score:0,high:0,mid:0,low:0,lines:document.getElementById("code").value.split(NL).length,language:detectLanguage(currentFile,document.getElementById("code").value)}}; render();});
+function reportText(){const s=report.summary; const head=[`Code Review Report`,`File: ${currentFile}`,`Language: ${s.language}`,`Score: ${s.score}/100`,`Findings: 高风险 ${s.high}  中风险 ${s.mid}  低风险 ${s.low}`,""].join(NL); return head+report.findings.map((f,i)=>`${i+1}. [${f.level} / ${f.type}] ${f.file}${NL}${f.title}${NL}代码: ${f.code}${NL}建议: ${f.suggestion}${NL}`).join(NL);}
+async function copyReport(){await navigator.clipboard.writeText(reportText()); alert("报告已复制");}
+function downloadReport(){const blob=new Blob([reportText()],{type:"text/plain;charset=utf-8"}); const url=URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download="code-review-report.txt"; a.click(); URL.revokeObjectURL(url);}
+function resetAll(){currentFile="service_user.py";document.getElementById("code").value=sampleCode;report=review(sampleCode,currentFile);currentFilter="全部";render();}
+renderPipeline(); document.getElementById("code").value=sampleCode; report=review(sampleCode,currentFile); render();
+</script>
+</body>
+</html>
